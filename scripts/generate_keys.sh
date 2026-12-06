@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# Script for generating a CA root key as well as long term identitiy keys and certificates for a mTLS handshake between server and engineer
+
 set -euo pipefail
 
 #directory creation
@@ -18,10 +20,10 @@ openssl req -x509 -new -nodes -key "$TMP_DIR/ca.key" -sha256 -days 365 -subj "/C
 #gateway private key gen
 openssl ecparam -name prime256v1 -genkey -noout -out firmware_gateway/certs/server.key
 
-#gateway certificate signing request, bundles public key and information into file signed with server.key
+#gateway certificate signing request, bundles public key and information into file to be signed with server.key
 openssl req -new -key firmware_gateway/certs/server.key -subj "/C=CA/ST=ON/O=FionaSec/CN=ot-gateway.local" -out "$TMP_DIR/server.csr"
 
-#server certificate config, disables issuing sub-certificates, restricts to TLS handshake and key exchange and binds to esp32 softap ip
+#server certificate config, disables issuing sub-certificates, restricts to TLS handshake and key exchange and binds to esp32 soft-ap ip, could change once esp32 code completed, check back later
 cat > "$TMP_DIR/server_ext.cnf" <<EOF
 basicConstraints = CA:FALSE
 keyUsage = digitalSignature, keyEncipherment
