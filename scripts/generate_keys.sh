@@ -5,7 +5,7 @@
 set -euo pipefail
 
 #directory creation
-mkdir -p firmware_gateway/certs firmware_client/certs
+mkdir -p firmware_gateway/certs client_engineer/certs
 TMP_DIR=$(mktemp -d) #makes a temp directory with random name in tmp
 
 trap 'rm -rf $TMP_DIR' EXIT  # callback for when script exits or crashes, removes TMP_DIR
@@ -36,9 +36,9 @@ openssl x509 -req -in "$TMP_DIR/server.csr" -CA "$TMP_DIR/ca.crt" -CAkey "$TMP_D
 
 
 #now we do the same as above but for client certficate
-openssl ecparam -name prime256v1 -genkey -noout -out firmware_client/certs/engineer.key
+openssl ecparam -name prime256v1 -genkey -noout -out client_engineer/certs/engineer.key
 
-openssl req -new -key firmware_client/certs/engineer.key -subj "/C=CA/ST=ON/O=FionaSec/CN=engineer" -out "$TMP_DIR/engineer.csr"
+openssl req -new -key client_engineer/certs/engineer.key -subj "/C=CA/ST=ON/O=FionaSec/CN=engineer" -out "$TMP_DIR/engineer.csr"
 
 cat > "$TMP_DIR/client_ext.cnf" <<EOF
 basicConstraints = CA:FALSE
@@ -46,11 +46,11 @@ keyUsage = digitalSignature
 extendedKeyUsage = clientAuth
 EOF
 
-openssl x509 -req -in "$TMP_DIR/engineer.csr" -CA "$TMP_DIR/ca.crt" -CAkey "$TMP_DIR/ca.key" -CAcreateserial -out firmware_client/certs/engineer.crt -days 365 -sha256 -extfile "$TMP_DIR/client_ext.cnf"
+openssl x509 -req -in "$TMP_DIR/engineer.csr" -CA "$TMP_DIR/ca.crt" -CAkey "$TMP_DIR/ca.key" -CAcreateserial -out client_engineer/certs/engineer.crt -days 365 -sha256 -extfile "$TMP_DIR/client_ext.cnf"
 
 
 # Root CA certificate copied into firmware folders
 cp "$TMP_DIR/ca.crt" firmware_gateway/certs/ca.crt
-cp "$TMP_DIR/ca.crt" firmware_client/certs/ca.crt
+cp "$TMP_DIR/ca.crt" client_engineer/certs/ca.crt
 
 #cleanup automated by trap (like a callback) at start of file
