@@ -8,7 +8,7 @@ set -euo pipefail
 mkdir -p firmware_gateway/certs firmware_client/certs
 TMP_DIR=$(mktemp -d) #makes a temp directory with random name in tmp
 
-trap "rm -rf $TMP_DIR" EXIT  # callback for when script exits or crashes, removes TMP_DIR
+trap 'rm -rf $TMP_DIR' EXIT  # callback for when script exits or crashes, removes TMP_DIR
 
 # Root CA private key gen
 # using NIST P-256 as its hardware-accelerated on esp32
