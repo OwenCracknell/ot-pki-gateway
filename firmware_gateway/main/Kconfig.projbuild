@@ -49,3 +49,4 @@ menu "Firmware Gateway Configuration"
         default y
         help
             Restricts modbus writes to CN=engineer.
+endmenu
