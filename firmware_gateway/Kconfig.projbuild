@@ -1,0 +1,51 @@
+menu "Firmware Gateway Configuration"
+
+    config GATEWAY_WIFI_SSID
+        string "WiFi SSID"
+        default "GatewayAP"
+        help
+            Set wifi ssid for gateway's WiFi Acess Point mode.
+    
+    config GATEWAY_WIFI_PASSWORD
+        string "WiFi Password"
+        default "ChangeMeBeforeTesting"
+        help
+            Set wifi password for gateway's WiFi Acess Point mode.
+
+    config GATEWAY_MTLS_PORT
+        int "Gateway mTLS Port"
+        default 8502
+        range 1024 65535
+        help
+            Set the port for the gateway's mTLS server.
+    
+    config GATEWAY_UART_PORT
+        int "Gateway UART Port"
+        default 2
+        range 1 2
+        help
+            Set the UART port for RTU, UART 0 keeps free for USB.
+
+    config GATEWAY_UART_TX_PIN
+        int "Gateway UART TX Pin"
+        default 17
+        help
+            Set the UART TX pin for RTU.
+    
+    config GATEWAY_UART_RX_PIN
+        int "Gateway UART RX Pin"
+        default 16
+        help
+            Set the UART RX pin for RTU.
+
+    config GATEWAY_UART_BAUD_RATE
+        int "Gateway UART Baud Rate"
+        default 9600
+        help
+            Set the UART baud rate for RTU.
+    
+    config GATEWAY_ENABLE_RBAC
+        bool "Enable Role-based Access Control (RBAC)"
+        default y
+        help
+            Restricts modbus writes to CN=engineer.
